@@ -2,7 +2,7 @@
 
 Personal iOS RPG Maker game player for iPhone and iPad. This project is an unofficial modified version of Empo. Mateo M. did not make, approve, or support this version.
 
-[Windows ???????????????????](docs/personal-ios.md)
+[Windows でのビルドとインストール手順](docs/personal-ios.md)
 
 ## Table of contents
 
@@ -25,7 +25,7 @@ Personal iOS RPG Maker game player for iPhone and iPad. This project is an unoff
 
 ## Status
 
-Personal iOS build for sideloading from Windows. The manual **MyRPGPlayer iOS** workflow builds the IPA and retains it as a private artifact for three days. See the [Windows installation and development guide](docs/personal-ios.md).
+The manual **MyRPGPlayer iOS** workflow builds an IPA for sideloading from Windows and keeps the Actions artifact for three days. See the [Windows installation and development guide](docs/personal-ios.md).
 
 ### Limitations
 

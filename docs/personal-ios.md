@@ -4,7 +4,7 @@ MyRPGPlayer は、iPhone と iPad 向けの個人用ゲームプレイヤーで�
 
 ## Windows から iPhone に入れる
 
-1. 非公開の `MyRPGPlayer` リポジトリで［Actions］→［MyRPGPlayer iOS］を開き、`main` から［Run workflow］を実行します。支払い方法の登録がある場合は、GitHub の Billing にある Actions の使用量と超過停止の設定を確認してください。成果物は 3 日間保存されます。[GitHub Actions の課金](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+1. `MyRPGPlayer` リポジトリで［Actions］→［MyRPGPlayer iOS］を開き、`main` から［Run workflow］を実行します。公開リポジトリで使う標準 GitHub ホストランナーの実行時間は無料です。成果物は 3 日間保存されます。[GitHub Actions の課金](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
 2. 成功した実行の［Artifacts］から `MyRPGPlayer-ios` をダウンロードして ZIP を展開します。`MyRPGPlayer-ios.ipa` がインストール用ファイルです。`Get-FileHash .\MyRPGPlayer-ios.ipa -Algorithm SHA256` の値を `SHA256SUMS.txt` と比較できます。
 3. AltStore Classic の公式手順に沿って Windows に AltServer を導入し、USB で接続した iPhone を信頼します。iPhone で開発者モードを有効にし、Apple Account のサインインと開発者の信頼を端末上で済ませます。[AltStore の Windows 向け手順](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows)
 4. IPA を iPhone の「ファイル」に移し、AltStore Classic の［My Apps］→［＋］から選びます。無料の Apple Account で署名したアプリは 7 日ごとに AltStore で更新します。これは Apple の署名期限で、ゲームのプレイ時間には上限がありません。[AltStore Classic の使い方](https://faq.altstore.io/altstore-classic/your-altstore)
