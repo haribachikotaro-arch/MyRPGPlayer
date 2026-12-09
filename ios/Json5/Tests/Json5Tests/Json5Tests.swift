@@ -209,12 +209,14 @@ final class Json5Tests: XCTestCase {
     }
 
     func testDoublePrecisionSurvives() throws {
-        let obj = try parseObject(
+        let strict = try Json5.normalizeToStrictJSON(
             #"{"a": 0.1, "b": 1.2345678901234567, "c": 1e300}"#)
-        XCTAssertEqual((obj["a"] as? NSNumber)?.doubleValue, 0.1)
-        XCTAssertEqual(
-            (obj["b"] as? NSNumber)?.doubleValue, 1.2345678901234567)
-        XCTAssertEqual((obj["c"] as? NSNumber)?.doubleValue, 1e300)
+        // Validate the emitted JSON independently of the platform's
+        // NSDecimalNumber-to-Double conversion in JSONSerialization.
+        let obj = try JSONDecoder().decode([String: Double].self, from: Data(strict.utf8))
+        XCTAssertEqual(obj["a"], 0.1)
+        XCTAssertEqual(obj["b"], 1.2345678901234567)
+        XCTAssertEqual(obj["c"], 1e300)
     }
 
     /// json5pp stores a plain decimal integer as a C `int` when it
