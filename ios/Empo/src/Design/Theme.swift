@@ -15,6 +15,7 @@ extension Color {
     /// Brand orange as fixed RGB. `Color.orange` drifts yellow on
     /// inverted sheets, which read inconsistently across contexts.
     static let brand = Color(red: 0.98, green: 0.56, blue: 0.16)
+    static let splashBackground = Color(red: 18.0 / 255, green: 38.0 / 255, blue: 56.0 / 255)
 
     /// Warm dark amber, or warm off-white peach in light mode.
     static let surface = Color(

@@ -354,7 +354,7 @@ private struct SplashView: View {
 
     var body: some View {
         ZStack {
-            Color.brand
+            Color.splashBackground
                 .ignoresSafeArea()
                 .opacity(exiting ? 0 : 1)
 
@@ -426,7 +426,7 @@ private struct PixelDitherPattern: View {
     /// (`Assets.bundle/SplashIcons/`), parse each via the
     /// in-process `SplashIcons.path(for:)` parser, and stamp them
     /// into the tile in row-major order. The background stays
-    /// transparent, so the splash's `Color.brand` shows through.
+    /// transparent, so the splash background shows through.
     /// The fill color is white with low alpha, to match the prior
     /// "subtle pattern over the brand color" visual. Tile content
     /// changes between launches (each process start picks new

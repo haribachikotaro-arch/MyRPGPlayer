@@ -9,6 +9,8 @@ MyRPGPlayer は、iPhone と iPad 向けの個人用ゲームプレイヤーで�
 3. AltStore Classic の公式手順に沿って Windows に AltServer を導入し、USB で接続した iPhone を信頼します。iPhone で開発者モードを有効にし、Apple Account のサインインと開発者の信頼を端末上で済ませます。[AltStore の Windows 向け手順](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows)
 4. IPA を iPhone の「ファイル」に移し、AltStore Classic の［My Apps］→［＋］から選びます。無料の Apple Account で署名したアプリは 7 日ごとに AltStore で更新します。これは Apple の署名期限で、ゲームのプレイ時間には上限がありません。[AltStore Classic の使い方](https://faq.altstore.io/altstore-classic/your-altstore)
 
+Windows にある IPA を直接入れる場合は、Shift キーを押しながらタスクトレイの AltServer を開き、［Sideload .ipa…］を選べます。この方法では、無料署名の期限が来る前に同じ IPA を再インストールします。[AltServer のリリースノート](https://faq.altstore.io/release-notes/altserver)
+
 ## ゲームを取り込む
 
 アプリのライブラリで追加ボタンを押し、デバイス上のゲームフォルダかアーカイブを選びます。フォルダには `Game.exe`、`Data`、`www` など、配布版のディレクトリ構成をそのまま残します。ZIP、7z、RAR、JoiPlay 形式、一部の自己解凍 EXE に対応します。取り込みで開けない EXE は Windows 側で展開し、展開後のフォルダを渡してください。XP・VX・VX Ace で RTP を求められたら［設定］→［RPG Maker ファイル］で、別途取得した必要な RTP を追加します。
@@ -31,7 +33,7 @@ MyRPGPlayer は、iPhone と iPad 向けの個人用ゲームプレイヤーで�
 
 - ゲームは同梱したコアと端末内のファイルで動きます。個々のゲームやプラグインが独自のサーバーを要求する場合、その部分はゲーム側の実装に従います。
 - 個人アカウントで署名する構成に合わせて、App Group とファイルプロバイダ拡張を使わず、アプリ自身の Documents に保存します。これにより、既存の Files 連携で取り込み・持ち出しができます。
-- 標準対象は ArkRPG と共通の XP・VX・VX Ace・MV・MZ です。ライブラリの検索や並べ替え、ゲーム別タッチ操作、横画面、コントローラ接続がベースにあります。iOS 16 対応、WebM の取り込み時変換、ウィジェット、MV/MZ プラグイン管理は、この個人版で互換性を確認した機能に含まれません。[ArkRPG の機能一覧](https://apps.apple.com/us/app/arkrpg-rpg-maker-game-player/id6757788340)
+- 標準対象は ArkRPG と共通の XP・VX・VX Ace・MV・MZ です。ライブラリの検索や並べ替え、ゲーム別タッチ操作、横画面、コントローラ接続がベースにあります。iOS 16 対応、WebM の取り込み時変換、ウィジェット、MV/MZ プラグイン管理は未実装です。[ArkRPG の機能一覧](https://apps.apple.com/us/app/arkrpg-rpg-maker-game-player/id6757788340)
 - RGSS/PSDK の実行後に別の Ruby ゲームへ切り替えるには、アプリスイッチャーで MyRPGPlayer を終了して開き直します。任意の Windows DLL、RPG Maker 2000／2003、配布時の特殊な暗号化、Windows 専用プラグインは別途検証が必要です。
 
 ### 実機での確認項目

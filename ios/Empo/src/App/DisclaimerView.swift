@@ -18,42 +18,18 @@ struct DisclaimerView: View {
     /// splash logo's entrance.
     @State private var entered = false
 
-    /// The GitHub line as an AttributedString, so the GitHub
-    /// link can be both bold AND underlined. Markdown's `**bold**`
-    /// alone is not visually distinct against the white-on-orange
-    /// copy.
-    private var githubReportLine: AttributedString {
-        var attr = AttributedString(
-            localized: "If one doesn't, tell me on [**GitHub**](\(GitInfo.issuesURL)).",
-            comment:
-                "First-launch welcome. \"One\" is a game that does not run. Keep the Markdown link. The placeholder is the URL of the issues page."
-        )
-        for run in attr.runs where run.link != nil {
-            attr[run.range].underlineStyle = .single
-        }
-        return attr
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing._2xl) {
-            Text("Welcome to Empo")
+            Text("Welcome to MyRPGPlayer")
                 .font(.largeTitle.weight(.bold))
                 .fontDesign(.rounded)
                 .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text("I build Empo alone in my spare time.")
+                Text("Import a game folder or archive from Files.")
                 Text("Some games may not run yet.")
-                // The build generates the URL from the git origin
-                // (see project.yml's "Generate Git Info" phase).
-                // The disclaimer thus always points at the fork
-                // someone builds.
-                Text(githubReportLine)
-                    .tint(.white)
-                Text("Enjoy!")
-                    .padding(.top, Spacing.md)
-                Text(verbatim: "Mateo.")
             }
             .font(.body.weight(.medium))
             .fontDesign(.rounded)
@@ -84,15 +60,13 @@ struct DisclaimerView: View {
     }
 }
 
-/// White capsule button for the orange splash background.
-/// Contrasts the brand-colored backdrop with a white surface and
-/// brand-colored text.
+/// White capsule button for the splash screen.
 private struct DisclaimerButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.body.weight(.semibold))
             .fontDesign(.rounded)
-            .foregroundStyle(Color.brand)
+            .foregroundStyle(Color.splashBackground)
             .padding(.horizontal, Spacing._2xl)
             .padding(.vertical, Spacing.lg)
             .background(.white, in: Capsule())

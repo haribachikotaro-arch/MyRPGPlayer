@@ -34326,6 +34326,16 @@
         }
       }
     },
+    "Import a game folder or archive from Files." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「ファイル」からゲームフォルダまたはアーカイブを取り込みます。"
+          }
+        }
+      }
+    },
     "Import a backup" : {
       "localizations" : {
         "de" : {
@@ -72215,6 +72225,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "WebDAV 服务器"
+          }
+        }
+      }
+    },
+    "Welcome to MyRPGPlayer" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MyRPGPlayer へようこそ"
           }
         }
       }
