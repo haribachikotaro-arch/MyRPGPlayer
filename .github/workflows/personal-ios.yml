@@ -1,0 +1,39 @@
+---
+name: MyRPGPlayer iOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: personal-ios
+
+jobs:
+  ipa:
+    runs-on: xcode-27
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/prepare-xcode-project
+
+      - name: Test archive detection and game data packages
+        run: EMPO_TESTS_NO_SKIP=1 sh scripts/run-swift-tests.sh
+
+      - name: Build and audit the iOS IPA
+        run: bash scripts/build-personal-ipa.sh
+
+      - name: Upload IPA and SHA-256
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MyRPGPlayer-ios
+          path: |
+            build/personal/MyRPGPlayer-ios.ipa
+            build/personal/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0

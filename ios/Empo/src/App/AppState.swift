@@ -490,9 +490,6 @@ extension AppState: EngineSessionCoordinatorDelegate {
     }
 
     private func clearEndedGame() {
-        // The backup backbone of SPEC 7.3 runs at session end. The
-        // game goes away below, so read it first.
-        let played = activeSessionGame
         quitOnPause = false
         EngineState.shared.pauseRequest = nil
         quitTask?.cancel()
@@ -510,9 +507,6 @@ extension AppState: EngineSessionCoordinatorDelegate {
         ControlsLayout.shared.screenRegion.endSession()
         engineReady = false
         PauseManager.shared.reset()
-        // Last, because 7.6 counts a paused session as live and
-        // `reset()` is what ends it.
-        BackupScheduler.shared.playSessionDidEnd(game: played)
     }
 
     func coordinatorPausedGameStopped() {

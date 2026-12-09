@@ -96,9 +96,6 @@ struct RootView: View {
         }
         .fontDesign(.rounded)
         .tint(.brand)
-        .onChange(of: splashDismissed, initial: true) { _, dismissed in
-            if dismissed { BackupLaunchGate.shared.open() }
-        }
         .onChange(of: appState.phase) { _, phase in
             if phase == .playing {
                 // GameLoadingView flips the phase inside a spring of
@@ -131,12 +128,6 @@ struct RootView: View {
                 )
                 .zIndex(10)
             }
-        }
-        .task {
-            await appState.checkForUpdatesIfStale()
-        }
-        .task {
-            await EmpoPlus.shared.refresh()
         }
         .task {
             if appState.pendingCrashRecovery {
@@ -185,14 +176,14 @@ struct RootView: View {
                 Text(
                     EngineSessionCoordinator.shared.canEndGame
                         ? "It stopped responding and will close. Progress you haven't saved will be lost."
-                        : "The game stopped responding. Close Empo from the app switcher, then reopen it."
+                        : "The game stopped responding. Close \(AppInfo.name) from the app switcher, then reopen it."
                 )
             } else if appState.phase != nil {
                 Text(
                     EngineSessionCoordinator.shared.canEndGame
                         ? appState.shownError?.message
                             ?? String(localized: "Something went wrong while it was running.")
-                        : "\(appState.shownError?.message ?? String(localized: "The game stopped."))\n\nClose Empo from the app switcher, then reopen it."
+                        : "\(appState.shownError?.message ?? String(localized: "The game stopped."))\n\nClose \(AppInfo.name) from the app switcher, then reopen it."
                 )
             } else {
                 Text(appState.shownError?.message ?? "")
@@ -234,7 +225,6 @@ struct RootView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) {
             _ in
-            Task { await EmpoPlus.shared.refresh() }
             appState.removeBackgroundMarker()
             if appState.phase == .playing {
                 engineState.resumeFromBackground()
@@ -263,7 +253,7 @@ struct RootView: View {
     private var errorAlertTitle: Text {
         if appState.shownError?.gameDidNotStart == true { return Text("Can't start the game") }
         guard appState.engineHung || appState.phase != nil else { return Text("Last session ended early") }
-        return EngineSessionCoordinator.shared.canEndGame ? Text("The game stopped") : Text("Restart Empo")
+        return EngineSessionCoordinator.shared.canEndGame ? Text("The game stopped") : Text("Restart \(AppInfo.name)")
     }
 
     private func closeErrorAlert() {

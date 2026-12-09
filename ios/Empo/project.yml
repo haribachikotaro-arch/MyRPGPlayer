@@ -321,33 +321,14 @@ targets:
       base:
         INFOPLIST_FILE: $(PROJECT_DIR)/Info.plist
         PRODUCT_NAME: Empo
+        APP_DISPLAY_NAME: MyRPGPlayer
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
-        # The file carries the iCloud keys of SPEC 9.1, and it must
-        # never go missing. A build with SOME .entitlements file
-        # always signs with an entitlements blob. Naive resigners
-        # (notably ESign) read that blob as their template. Without
-        # it they synthesize an incomplete one that breaks document
-        # picker's sandbox-extension grants on the picked URL (Open
-        # does nothing for files, spinner-forever for folders).
-        # Sideloadly + AltStore synthesize correctly so they work
-        # regardless, but shipping an explicit file unblocks ESign
-        # too.
-        # A team that cannot register the iCloud container points
-        # EMPO_ENTITLEMENTS at Empo-NoICloud.entitlements in its own
-        # Signing.xcconfig. CI leaves that file empty, so the default
-        # applies and the unsigned build carries the iCloud keys.
-        CODE_SIGN_ENTITLEMENTS: $(EMPO_ENTITLEMENTS:default=Empo.entitlements)
-        # The folder that the app shares with the game process.
-        EMPO_APP_GROUP: group.$(PRODUCT_BUNDLE_IDENTIFIER)
         SWIFT_VERSION: "5.0"
         SWIFT_EMIT_LOC_STRINGS: YES # yamllint disable-line rule:truthy
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES # yamllint disable-line rule:truthy
         SWIFT_OBJC_BRIDGING_HEADER: $(PROJECT_DIR)/src/Empo-Bridging-Header.h
-        # Writes the game-process extension point that
-        # GameProcessHost.swift declares into the app.
-        EX_ENABLE_EXTENSION_POINT_GENERATION: YES # yamllint disable-line rule:truthy
         HEADER_SEARCH_PATHS:
           - $(inherited)
           - $(PROJECT_DIR)/GameProcess
@@ -374,6 +355,11 @@ targets:
           - -framework AVFoundation
           - -framework GameController
           - -weak_framework CoreHaptics
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: app.myrpgplayer.ios.dev
+        Release:
+          PRODUCT_BUNDLE_IDENTIFIER: app.myrpgplayer.ios
     dependencies:
       - package: GameProbe
       - package: AppAuth
@@ -382,8 +368,6 @@ targets:
         product: Automerge
       - package: Sentry
         product: Sentry
-      - target: GameProcess
-      - target: FilesProvider
       # Built first, then copied by "Embed the cores".
       - target: MvmzCore
         link: false
@@ -463,7 +447,7 @@ targets:
     settings:
       base:
         PRODUCT_NAME: MvmzCore
-        PRODUCT_BUNDLE_IDENTIFIER: sh.mateo.empo.mvmzcore
+        PRODUCT_BUNDLE_IDENTIFIER: app.myrpgplayer.ios.mvmzcore
         INFOPLIST_FILE: $(PROJECT_DIR)/../../cores/mvmz/Info.plist
         HEADER_SEARCH_PATHS:
           - $(PROJECT_DIR)/../../cores

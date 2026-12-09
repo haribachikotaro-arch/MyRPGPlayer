@@ -4,7 +4,7 @@
 
 # Checks a Release iphoneos Empo.app or Empo-ios.ipa before it ships.
 #
-# Usage: scripts/audit-ipa.sh [--version X.Y.Z] [--cores "MkxpCore Psdk30Core"] <Empo.app | Empo-ios.ipa>
+# Usage: scripts/audit-ipa.sh [--personal] [--version X.Y.Z] [--cores "MkxpCore Psdk30Core"] <app or ipa>
 #
 # --cores names the game cores the bundle must carry, and nothing else.
 # Without it the script audits the cores it finds.
@@ -13,6 +13,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 EXPECTED_VERSION=""
 EXPECTED_CORES=""
+PERSONAL=0
 INPUT=""
 
 fail() {
@@ -24,6 +25,10 @@ source "$REPO_ROOT/scripts/lib/app-bundle.sh"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
+        --personal)
+            PERSONAL=1
+            shift
+            ;;
         --version)
             [[ $# -ge 2 ]] || fail "--version requires a value"
             EXPECTED_VERSION="$2"
@@ -35,7 +40,7 @@ while [[ $# -gt 0 ]]; do
             shift 2
             ;;
         -h | --help)
-            echo "usage: $0 [--version X.Y.Z] [--cores \"MkxpCore Psdk30Core\"] <Empo.app | Empo-ios.ipa>"
+            echo "usage: $0 [--personal] [--version X.Y.Z] [--cores \"MkxpCore Psdk30Core\"] <app or ipa>"
             exit 0
             ;;
         *)
@@ -178,31 +183,46 @@ if contains_word "$PRESENT_CORES" MkxpCore; then
     done
 fi
 
+if [[ "$PERSONAL" == 1 ]]; then
+    RELEASE_BUNDLE_ID="app.myrpgplayer.ios"
+    DISPLAY_NAME=$(plutil -extract CFBundleDisplayName raw "$APP/Info.plist")
+    [[ "$DISPLAY_NAME" == "MyRPGPlayer" ]] || fail "unexpected display name: $DISPLAY_NAME"
+    [[ ! -e "$APP/Extensions" && ! -e "$APP/PlugIns" ]] || fail "personal IPA contains extensions"
+    [[ -f "$APP/Assets.bundle/cacert.pem" ]] || fail "bundled TLS certificates missing"
+    for key in EmpoSentryDSN EmpoDropboxAppKey EmpoGoogleDriveClientId EmpoAppGroup CFBundleURLTypes NSUbiquitousContainers; do
+        if plutil -extract "$key" xml1 -o /dev/null "$APP/Info.plist" 2>/dev/null; then
+            fail "personal IPA contains $key"
+        fi
+    done
+    codesign --verify --deep --strict "$APP"
+fi
 require_release_bundle_id "$APP/Info.plist"
 BUNDLE_ID="$RELEASE_BUNDLE_ID"
 VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist")
 BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP/Info.plist")
 
-APP_GROUP=$(app_group "$APP/PlugIns/FilesProvider.appex")
-has_app_group() {
-    codesign -d --entitlements - --xml "$1" 2>/dev/null | grep -qF "<string>$APP_GROUP</string>"
-}
-has_app_group "$APP" || fail "Empo is not signed with the app group $APP_GROUP"
-for extension in "$APP"/Extensions/*.appex "$APP"/PlugIns/*.appex; do
-    [[ -d "$extension" ]] || continue
-    name=$(basename "$extension")
-    id=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$extension/Info.plist")
-    [[ "$id" == "$BUNDLE_ID".* ]] || fail "$name bundle id $id is not under $BUNDLE_ID"
-    codesign --verify --strict "$extension" 2>/dev/null || fail "$name is not signed"
-    has_app_group "$extension" || fail "$name is not signed with the app group $APP_GROUP"
-done
-GAME_PROCESS="$APP/Extensions/GameProcess.appex"
-if [[ -d "$GAME_PROCESS" ]]; then
-    POINT=$(/usr/libexec/PlistBuddy -c "Print :EXAppExtensionAttributes:EXExtensionPointIdentifier" "$GAME_PROCESS/Info.plist")
-    [[ "$POINT" == "$BUNDLE_ID.game-process" ]] ||
-        fail "GameProcess.appex extension point $POINT != $BUNDLE_ID.game-process"
-    /usr/libexec/PlistBuddy -c "Print :$BUNDLE_ID.game-process" "$APP/Extensions/Empo.appexpt" >/dev/null 2>&1 ||
-        fail "Extensions/Empo.appexpt does not define $BUNDLE_ID.game-process"
+if [[ "$PERSONAL" == 0 ]]; then
+    APP_GROUP=$(app_group "$APP/PlugIns/FilesProvider.appex")
+    has_app_group() {
+        codesign -d --entitlements - --xml "$1" 2>/dev/null | grep -qF "<string>$APP_GROUP</string>"
+    }
+    has_app_group "$APP" || fail "Empo is not signed with the app group $APP_GROUP"
+    for extension in "$APP"/Extensions/*.appex "$APP"/PlugIns/*.appex; do
+        [[ -d "$extension" ]] || continue
+        name=$(basename "$extension")
+        id=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$extension/Info.plist")
+        [[ "$id" == "$BUNDLE_ID".* ]] || fail "$name bundle id $id is not under $BUNDLE_ID"
+        codesign --verify --strict "$extension" 2>/dev/null || fail "$name is not signed"
+        has_app_group "$extension" || fail "$name is not signed with the app group $APP_GROUP"
+    done
+    GAME_PROCESS="$APP/Extensions/GameProcess.appex"
+    if [[ -d "$GAME_PROCESS" ]]; then
+        POINT=$(/usr/libexec/PlistBuddy -c "Print :EXAppExtensionAttributes:EXExtensionPointIdentifier" "$GAME_PROCESS/Info.plist")
+        [[ "$POINT" == "$BUNDLE_ID.game-process" ]] ||
+            fail "GameProcess.appex extension point $POINT != $BUNDLE_ID.game-process"
+        /usr/libexec/PlistBuddy -c "Print :$BUNDLE_ID.game-process" "$APP/Extensions/Empo.appexpt" >/dev/null 2>&1 ||
+            fail "Extensions/Empo.appexpt does not define $BUNDLE_ID.game-process"
+    fi
 fi
 
 if [[ -n "$EXPECTED_VERSION" && "$VERSION" != "$EXPECTED_VERSION" ]]; then
@@ -220,7 +240,9 @@ GIT_LINE=$(strings "$BIN" | awk '/^commit: / && !found++')
 [[ "$GIT_LINE" != *"(dirty)"* ]] ||
     fail "binary embeds a dirty GitInfo marker ($GIT_LINE)"
 
-require_update_check "$BIN"
+if [[ "$PERSONAL" == 0 ]]; then
+    require_update_check "$BIN"
+fi
 
 EMBEDDED_COMMIT=$(awk '{print $2}' <<<"$GIT_LINE")
 [[ ${#EMBEDDED_COMMIT} -ge 12 && "$HEAD_COMMIT" == "$EMBEDDED_COMMIT"* ]] ||

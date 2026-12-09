@@ -79,9 +79,6 @@ final class EngineSessionCoordinator {
         sessionLogger.onPlayTimeFlushed = { gameID in
             GameLibrary.shared.refreshGameEntry(id: gameID)
         }
-        CABundleStore.refreshIfStale {
-            EngineSessionCoordinator.shared.pushCABundlePath()
-        }
         EmpoGameProcessClient.setEventHandler { text in
             Task { @MainActor in
                 EngineSessionCoordinator.shared.note(text)
@@ -143,10 +140,7 @@ final class EngineSessionCoordinator {
 
     /// TLS trust store for the engine's networking (native HTTP client
     /// plus Ruby openssl through SSL_CERT_FILE). Without it, TLS fails
-    /// closed. Plain http still works. CABundleStore keeps the store
-    /// refreshed silently. The native client re-reads the path on each
-    /// request, so a refresh that lands mid-run applies to that side
-    /// immediately, and Ruby picks it up next session.
+    /// closed. The trust store ships in Assets.bundle.
     private func pushCABundlePath() {
         guard openedCore != nil else { return }
         if let caPath = CABundleStore.effectivePath {

@@ -8,61 +8,61 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo nutzt Bluetooth, damit du mit einem kabellosen Controller spielen kannst."
+            "value" : "MyRPGPlayer nutzt Bluetooth, damit du mit einem kabellosen Controller spielen kannst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Empo uses Bluetooth so you can play with a wireless game controller."
+            "value" : "MyRPGPlayer uses Bluetooth so you can play with a wireless game controller."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo usa Bluetooth para que puedas jugar con un mando inalámbrico."
+            "value" : "MyRPGPlayer usa Bluetooth para que puedas jugar con un mando inalámbrico."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo utilise le Bluetooth pour que tu puisses jouer avec une manette sans fil."
+            "value" : "MyRPGPlayer utilise le Bluetooth pour que tu puisses jouer avec une manette sans fil."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo usa il Bluetooth per farti giocare con un controller wireless."
+            "value" : "MyRPGPlayer usa il Bluetooth per farti giocare con un controller wireless."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ワイヤレスのゲームコントローラで遊べるように、EmpoはBluetoothを使います。"
+            "value" : "ワイヤレスのゲームコントローラで遊べるように、MyRPGPlayerはBluetoothを使います。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "무선 게임 컨트롤러로 플레이할 수 있도록 Empo가 Bluetooth를 사용해요."
+            "value" : "무선 게임 컨트롤러로 플레이할 수 있도록 MyRPGPlayer가 Bluetooth를 사용해요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Empo usa o Bluetooth para você jogar com um controle sem fio."
+            "value" : "O MyRPGPlayer usa o Bluetooth para você jogar com um controle sem fio."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo использует Bluetooth, чтобы вы могли играть с беспроводным геймпадом."
+            "value" : "MyRPGPlayer использует Bluetooth, чтобы вы могли играть с беспроводным геймпадом."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo 使用蓝牙，让你可以用无线游戏手柄来玩。"
+            "value" : "MyRPGPlayer 使用蓝牙，让你可以用无线游戏手柄来玩。"
           }
         }
       }
@@ -140,61 +140,61 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo nutzt dein Netzwerk, um Spieler in der Nähe zu finden und Backups auf deinem eigenen Server zu speichern."
+            "value" : "MyRPGPlayer nutzt dein lokales Netzwerk, wenn ein Spiel eine Verbindung mit Spielern in der Nähe herstellt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Empo uses your network to find nearby players and to back up to your own server."
+            "value" : "MyRPGPlayer uses your local network when a game connects to nearby players."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo usa tu red para buscar jugadores cercanos y guardar copias de seguridad en tu propio servidor."
+            "value" : "MyRPGPlayer usa tu red local cuando un juego se conecta con jugadores cercanos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo utilise ton réseau pour trouver des joueurs à proximité et sauvegarder sur ton propre serveur."
+            "value" : "MyRPGPlayer utilise votre réseau local lorsqu’un jeu se connecte à des joueurs proches."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo usa la tua rete per trovare giocatori vicini e fare il backup sul tuo server."
+            "value" : "MyRPGPlayer usa la rete locale quando un gioco si connette a giocatori nelle vicinanze."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empoはネットワークを使って、近くのプレイヤーを探したり、自分のサーバーにバックアップしたりします。"
+            "value" : "MyRPGPlayerは、ゲームが近くのプレイヤーと接続する際にローカルネットワークを使用します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo가 네트워크를 사용해 근처 플레이어를 찾고 내 서버에 백업해요."
+            "value" : "MyRPGPlayer는 게임이 주변 플레이어와 연결할 때 로컬 네트워크를 사용합니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Empo usa sua rede para encontrar jogadores por perto e fazer backup no seu próprio servidor."
+            "value" : "O MyRPGPlayer usa a rede local quando um jogo se conecta a jogadores por perto."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo использует вашу сеть, чтобы находить игроков поблизости и сохранять резервные копии на вашем сервере."
+            "value" : "MyRPGPlayer использует локальную сеть, когда игра подключается к игрокам поблизости."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Empo 会使用你的网络查找附近的玩家，并备份到你自己的服务器。"
+            "value" : "当游戏连接附近的玩家时，MyRPGPlayer 会使用本地网络。"
           }
         }
       }

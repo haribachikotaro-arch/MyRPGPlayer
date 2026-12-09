@@ -15,11 +15,9 @@ enum SettingsSection: String, Decodable {
 }
 
 struct SettingsView: View {
-    @Environment(\.appState) private var appState
     @Environment(\.appSettings) private var settings
     @Environment(\.dismiss) private var dismiss
     @State private var showBuildInfo = false
-    @State private var showWhatsNew = false
     @State var scrollTarget: SettingsSection?
 
     var body: some View {
@@ -28,17 +26,6 @@ struct SettingsView: View {
             ScrollViewReader { proxy in
                 Form {
                     settingsHeader
-
-                    Section {
-                        SettingsNavigationRow(
-                            title: Text("Empo \(plusWord)"),
-                            description:
-                                "Get extra features and support Empo."
-                        ) {
-                            PlusScreen()
-                        }
-                        .plusShine()
-                    }
 
                     Section {
                         LanguagePicker()
@@ -135,16 +122,6 @@ struct SettingsView: View {
                     }
 
                     Section {
-                        SettingsNavigationRow(
-                            title: Text("Backups"),
-                            description:
-                                "Keep copies of your saves in iCloud Drive, Dropbox, Google Drive, or on your own server."
-                        ) {
-                            BackupsScreen()
-                        }
-                    }
-
-                    Section {
                         Button {
                             if let url = DataDirectory.filesAppURL(for: DataDirectory.documentsRootURL.path) {
                                 UIApplication.shared.open(url)
@@ -166,13 +143,7 @@ struct SettingsView: View {
                     } header: {
                         Text("Files")
                     } footer: {
-                        if DataDirectory.isInAppGroup {
-                            Text(
-                                "Your games, saves, and logs are in the Files app. If Files doesn't show Empo, tap Browse › ⋯ › Edit and turn on Empo."
-                            )
-                        } else {
-                            Text("Your games, saves, and logs are in the Files app.")
-                        }
+                        Text("Your games, saves, and logs are in the Files app.")
                     }
 
                     Section {
@@ -219,13 +190,6 @@ struct SettingsView: View {
                         )
 
                         SettingsToggle(
-                            title: "Send error reports",
-                            isOn: $settings.errorReports,
-                            description:
-                                "When a game shows an error or crashes, \(AppInfo.name) sends the error and the game's log to me, so I can fix it."
-                        )
-
-                        SettingsToggle(
                             title: "Debug logs",
                             isOn: $settings.debugLogs,
                             description:
@@ -254,13 +218,6 @@ struct SettingsView: View {
                     }
 
                     Section {
-                        Button {
-                            showWhatsNew = true
-                        } label: {
-                            Label("What's new", systemImage: "sparkles")
-                        }
-                        .tint(.primary)
-
                         NavigationLink {
                             GameCoresView()
                         } label: {
@@ -272,79 +229,12 @@ struct SettingsView: View {
                         } label: {
                             Label("Open-source licenses", systemImage: "doc.text")
                         }
-
-                        Link(destination: EmpoLink.privacy) {
-                            Label {
-                                HStack {
-                                    Text("Privacy policy")
-                                    Spacer()
-                                    Image(systemName: "arrow.up.forward")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            } icon: {
-                                Image(systemName: "hand.raised")
-                            }
-                        }
-                        .tint(.primary)
-
-                        Link(destination: EmpoLink.terms) {
-                            Label {
-                                HStack {
-                                    Text("Terms of use")
-                                    Spacer()
-                                    Image(systemName: "arrow.up.forward")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            } icon: {
-                                Image(systemName: "scale.3d")
-                            }
-                        }
-                        .tint(.primary)
-
-                        Link(destination: EmpoLink.sourceCode) {
-                            Label {
-                                HStack {
-                                    Text("Source code on GitHub")
-                                    Spacer()
-                                    Image(systemName: "arrow.up.forward")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            } icon: {
-                                Image(.gitHubMark)
-                                    .resizable()
-                                    .scaledToFit()
-                            }
-                        }
-                        .tint(.primary)
-
-                        Link(destination: EmpoLink.twitter) {
-                            Label {
-                                HStack {
-                                    Text("Find me on Twitter")
-                                    Spacer()
-                                    Image(systemName: "arrow.up.forward")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            } icon: {
-                                Image(.twitterMark)
-                                    .resizable()
-                                    .scaledToFit()
-                            }
-                        }
-                        .tint(.primary)
                     } header: {
                         Text("About")
                     }
 
                     Section {
-                        // SwiftUI's Text initializer parses markdown in
-                        // string literals, so the [Mateo M.] link renders as
-                        // tappable with the .tint(.brand) the form uses.
-                        Text("Made with ☕ by [**Mateo M.**](https://github.com/mateo-m)\n© 2026 Mateo M.")
+                        Text("MyRPGPlayer is an unofficial modified version of Empo. Mateo M. did not make, approve, or support this version.")
                             .multilineTextAlignment(.center)
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -360,16 +250,6 @@ struct SettingsView: View {
             }
             .sheet(isPresented: $showBuildInfo) {
                 BuildInfoSheet()
-            }
-            .sheet(isPresented: $showWhatsNew) {
-                WhatsNewSheet(
-                    items: WhatsNew.items(after: WhatsNew.version - 1),
-                    onOpenSettings: { section in
-                        showWhatsNew = false
-                        scrollTarget = section
-                    },
-                    onContinue: { showWhatsNew = false }
-                )
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
@@ -406,20 +286,7 @@ struct SettingsView: View {
                 .font(.system(size: 28, weight: .bold, design: .rounded))
                 .foregroundStyle(.primary)
 
-            VStack(spacing: Spacing.xs) {
-                buildVersionButton
-                UpdateStatusIndicator(
-                    status: appState.updateStatus,
-                    onTapRetry: {
-                        await appState.checkForUpdatesNow()
-                    },
-                    size: .compact,
-                    showsManualRefresh: UpdateChecker.isSideloadBuild,
-                    onManualRefresh: {
-                        await appState.checkForUpdatesNow()
-                    }
-                )
-            }
+            buildVersionButton
         }
         .frame(maxWidth: .infinity)
         .padding(.top, Spacing.md)
