@@ -12,6 +12,7 @@ staging=$(mktemp -d)
 trap 'rm -rf "$staging"' EXIT
 
 . "$root/cores/cores.sh"
+git diff --exit-code --name-status HEAD
 xcodebuild \
     -project "$project/Empo.xcodeproj" \
     -scheme Empo \
@@ -22,6 +23,7 @@ xcodebuild \
     CONFIGURATION_BUILD_DIR="$products" \
     EMPO_CORES="$EMPO_CORES" \
     build
+git diff --exit-code --name-status HEAD
 
 # Sign embedded code first. The Windows sideload tool applies the Apple
 # account's device signature and provisioning profile.

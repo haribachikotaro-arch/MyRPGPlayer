@@ -22,7 +22,13 @@ jobs:
       - uses: ./.github/actions/prepare-xcode-project
 
       - name: Test archive detection and game data packages
-        run: EMPO_TESTS_NO_SKIP=1 sh scripts/run-swift-tests.sh
+        run: |
+          # SwiftPM can rewrite Package.resolved when it runs the tests.
+          # Keep the source tree recorded in the IPA at the checked-out commit.
+          test_tree="$RUNNER_TEMP/myrpgplayer-tests"
+          git worktree add --detach "$test_tree" HEAD
+          trap 'git worktree remove --force "$test_tree"' EXIT
+          (cd "$test_tree" && EMPO_TESTS_NO_SKIP=1 sh scripts/run-swift-tests.sh)
 
       - name: Build and audit the iOS IPA
         run: bash scripts/build-personal-ipa.sh
