@@ -19,5 +19,10 @@ final class EmpoSceneDelegate: UIResponder, UIWindowSceneDelegate {
         #if DEBUG
         UITestVirtualController.connectIfRequested()
         #endif
+        self.scene(scene, openURLContexts: connectionOptions.urlContexts)
+    }
+
+    func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
+        AppState.shared.receiveGameArchives(contexts.map(\.url))
     }
 }

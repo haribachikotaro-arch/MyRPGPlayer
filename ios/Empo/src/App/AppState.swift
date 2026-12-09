@@ -37,6 +37,20 @@ class AppState {
     var infoMessage: String?
     @ObservationIgnored private var saveLoad: SaveLoad?
     var engineReady = false
+    private(set) var incomingGameArchives: [URL] = []
+
+    func receiveGameArchives(_ urls: [URL]) {
+        incomingGameArchives.append(contentsOf: urls.filter { url in
+            url.isFileURL && ["zip", "jgp"].contains(url.pathExtension.lowercased())
+        })
+    }
+
+    func takeIncomingGameArchives() -> [URL] {
+        let urls = incomingGameArchives
+        incomingGameArchives.removeAll()
+        return urls
+    }
+
     /// The latest release-check result for sideload/dev builds.
     /// `RootView` fills it at launch. Settings and the library banner
     /// read it.

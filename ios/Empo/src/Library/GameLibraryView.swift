@@ -201,6 +201,12 @@ struct GameLibraryView: View {
             .task(id: ObjectIdentifier(library)) {
                 importPipeline.configure(library: library)
             }
+            .onChange(of: canImportIncomingArchives, initial: true) {
+                importIncomingArchives()
+            }
+            .onChange(of: appState.incomingGameArchives) {
+                importIncomingArchives()
+            }
             .task(id: searchText) {
                 // Clearing applies instantly (the user expects the
                 // full library back the moment they hit the X).
@@ -224,6 +230,16 @@ struct GameLibraryView: View {
             .task(id: library.initialScanCompleted && appState.shownError == nil) {
                 autoStartGameFromEnvironment()
             }
+    }
+
+    private var canImportIncomingArchives: Bool {
+        splashDismissed && library.initialScanCompleted && appState.phase == nil
+    }
+
+    private func importIncomingArchives() {
+        guard canImportIncomingArchives, !appState.incomingGameArchives.isEmpty else { return }
+        importPipeline.configure(library: library)
+        importPipeline.enqueue(appState.takeIncomingGameArchives())
     }
 
     private var libraryPresentedContent: some View {
